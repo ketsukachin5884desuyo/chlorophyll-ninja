@@ -259,6 +259,14 @@
     nav.mainnav a{text-align:left;width:100%;padding:12px 8px;border-bottom:2px solid var(--green-soft)}
   }
 </style>
+<style>
+  .bottomnav{margin-top:44px;border:3px solid var(--line);background:var(--cream);padding:20px 16px 16px;box-shadow:var(--shadow)}
+  .bottomnav h2{margin:0 0 4px;font-size:19px;font-weight:900;line-height:1.4}
+  .bottomnav a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;margin-top:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+  .bottomnav a .arr{font-weight:900}
+  .bottomnav a.shop{background:var(--green);border-color:var(--green);color:#fff}
+  .bottomnav a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -433,186 +441,64 @@
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c8bd7ef0b2cb43deaa5737fd5feed195"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (function(){
-  var pages = ["home","verify","column","products","about"];
-  var anchors = {"verify-detox":"verify","verify-diet":"verify","verify-deodorant":"verify","verify-anemia":"verify","verify-skin":"verify","column-001":"column","column-002":"column","column-003":"column","column-004":"column","column-005":"column"};
-  function show(name, anchorId){
-    pages.forEach(function(p){
-      document.getElementById("page-"+p).classList.toggle("active", p===name);
-    });
-    document.querySelectorAll("[data-nav]").forEach(function(el){
-      if(el.tagName==="BUTTON"){ el.setAttribute("aria-current", el.getAttribute("data-nav")===name ? "page" : "false"); }
-    });
-    if(anchorId){
-      var t = document.getElementById(anchorId);
-      if(t){ t.scrollIntoView(); return; }
+  var viewport = document.getElementById("prodSliderViewport");
+  var track = document.getElementById("prodSliderTrack");
+  if(!viewport || !track) return;
+  var slides = track.children.length;
+  var prev = document.getElementById("prodSliderPrev");
+  var next = document.getElementById("prodSliderNext");
+  var dotsBox = document.getElementById("prodSliderDots");
+  var status = document.getElementById("prodSliderStatus");
+  var index = 0, timer = null;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function perView(){
+    var w = window.innerWidth;
+    return w >= 880 ? 3 : (w >= 640 ? 2 : 1);
+  }
+  function positions(){ return Math.max(1, slides - perView() + 1); }
+  function buildDots(){
+    if(!dotsBox) return;
+    dotsBox.innerHTML = "";
+    for(var i = 0; i < positions(); i++){
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "slider-dot";
+      d.setAttribute("aria-label", (i + 1) + "番目の位置へ");
+      (function(n){ d.addEventListener("click", function(){ go(n); restart(); }); })(i);
+      dotsBox.appendChild(d);
     }
-    window.scrollTo(0,0);
   }
-  function route(){
-    var h = (location.hash||"#home").replace("#","");
-    if(pages.indexOf(h)>=0){ show(h); }
-    else if(anchors[h]){ show(anchors[h], h); }
-    else { show("home"); }
-  }
-  document.querySelectorAll("[data-nav]").forEach(function(el){
-    el.addEventListener("click", function(e){
-      var target = el.getAttribute("data-nav");
-      if(el.tagName==="A"){ e.preventDefault(); }
-      history.pushState(null,"","#"+target);
-      show(target);
-    });
-  });
-
-  /* ---------- hamburger menu (mobile) ---------- */
-  var navToggle = document.getElementById("navToggle");
-  var mainNav = document.getElementById("mainnav");
-  function closeNav(){
-    if(!navToggle || !mainNav) return;
-    mainNav.classList.remove("open");
-    navToggle.setAttribute("aria-expanded","false");
-    navToggle.setAttribute("aria-label","メニューを開く");
-  }
-  if(navToggle && mainNav){
-    navToggle.addEventListener("click", function(){
-      var open = mainNav.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      navToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    });
-    mainNav.querySelectorAll("[data-nav]").forEach(function(el){
-      el.addEventListener("click", closeNav);
-    });
-    document.addEventListener("keydown", function(e){
-      if(e.key === "Escape" && mainNav.classList.contains("open")){ closeNav(); navToggle.focus(); }
-    });
-    window.addEventListener("resize", function(){
-      if(window.innerWidth > 680) closeNav();
-    });
-  }
-  window.addEventListener("hashchange", route);
-  route();
-
-  /* ---------- product slider ---------- */
-  (function(){
-    var viewport = document.getElementById("prodSliderViewport");
-    var track = document.getElementById("prodSliderTrack");
-    if(!viewport || !track) return;
-    var slides = track.children;
-    var total = slides.length;
-    var prevBtn = document.getElementById("prodSliderPrev");
-    var nextBtn = document.getElementById("prodSliderNext");
-    var dotsWrap = document.getElementById("prodSliderDots");
-    var status = document.getElementById("prodSliderStatus");
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var index = 0;
-    var timer = null;
-    var paused = false;
-    var userInteracting = false;
-
-    function visibleCount(){
-      if(window.innerWidth >= 880) return 3;
-      if(window.innerWidth >= 640) return 2;
-      return 1;
-    }
-    function maxIndex(){ return Math.max(0, total - visibleCount()); }
-    function buildDots(){
-      dotsWrap.innerHTML = "";
-      var max = maxIndex();
-      for(var i=0;i<=max;i++){
-        (function(i){
-          var d = document.createElement("button");
-          d.type = "button";
-          d.className = "slider-dot";
-          d.setAttribute("aria-label", (i+1) + "番目の位置へ");
-          d.setAttribute("aria-current", i===index ? "true" : "false");
-          d.addEventListener("click", function(){ goTo(i); restart(); });
-          dotsWrap.appendChild(d);
-        })(i);
+  function go(i){
+    var pos = positions();
+    index = ((i % pos) + pos) % pos;
+    track.style.transform = "translateX(" + (-(index * (100 / perView()))) + "%)";
+    if(dotsBox){
+      for(var j = 0; j < dotsBox.children.length; j++){
+        dotsBox.children[j].setAttribute("aria-current", j === index ? "true" : "false");
       }
     }
-    function update(){
-      var max = maxIndex();
-      if(index > max) index = max;
-      if(index < 0) index = 0;
-      var pct = (100 / visibleCount()) * index;
-      track.style.transform = "translateX(-" + pct + "%)";
-      var dots = dotsWrap.children;
-      for(var i=0;i<dots.length;i++){ dots[i].setAttribute("aria-current", i===index ? "true" : "false"); }
-      if(status) status.textContent = (index+1) + " / " + (max+1);
-    }
-    function goTo(i){
-      var max = maxIndex();
-      if(i > max) index = 0;
-      else if(i < 0) index = max;
-      else index = i;
-      update();
-    }
-    function next(){ goTo(index+1); }
-    function prev(){ goTo(index-1); }
-    function start(){
-      if(reduceMotion.matches) return;
-      if(timer || paused || userInteracting) return;
-      // Only autoplay when products page is visible
-      timer = setInterval(function(){
-        if(!document.getElementById("page-home").classList.contains("active")) return;
-        next();
-      }, 4000);
-    }
-    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
-    function restart(){ stop(); start(); }
-
-    if(prevBtn) prevBtn.addEventListener("click", function(){ prev(); restart(); });
-    if(nextBtn) nextBtn.addEventListener("click", function(){ next(); restart(); });
-
-    // Pause on hover / focus
-    viewport.addEventListener("mouseenter", function(){ paused = true; stop(); });
-    viewport.addEventListener("mouseleave", function(){ paused = false; start(); });
-    viewport.addEventListener("focusin", function(){ paused = true; stop(); });
-    viewport.addEventListener("focusout", function(){ paused = false; start(); });
-
-    // Swipe / drag (touch + mouse pointer)
-    var startX = 0, startY = 0, dragging = false;
-    viewport.addEventListener("touchstart", function(e){
-      userInteracting = true; stop();
-      if(e.touches && e.touches[0]){ startX = e.touches[0].clientX; startY = e.touches[0].clientY; dragging = true; }
-    }, {passive:true});
-    viewport.addEventListener("touchend", function(e){
-      if(dragging && e.changedTouches && e.changedTouches[0]){
-        var dx = e.changedTouches[0].clientX - startX;
-        var dy = e.changedTouches[0].clientY - startY;
-        if(Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)){
-          if(dx < 0) next(); else prev();
-        }
-      }
-      dragging = false;
-      userInteracting = false;
-      // resume after a short delay so tap doesn't immediately advance
-      setTimeout(start, 600);
-    }, {passive:true});
-    viewport.addEventListener("pointerdown", function(){
-      userInteracting = true; stop();
-    });
-    window.addEventListener("pointerup", function(){
-      if(userInteracting){ userInteracting = false; setTimeout(start, 600); }
-    });
-
-    // Pause when tab hidden
-    document.addEventListener("visibilitychange", function(){
-      if(document.hidden) stop(); else start();
-    });
-    if(reduceMotion.addEventListener){
-      reduceMotion.addEventListener("change", function(){ if(reduceMotion.matches) stop(); else start(); });
-    }
-
-    var resizeTimer = null;
-    window.addEventListener("resize", function(){
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function(){ buildDots(); update(); }, 120);
-    });
-
-    buildDots();
-    update();
-    start();
-  })();
+    if(status) status.textContent = (index + 1) + " / " + pos;
+  }
+  function start(){ if(reduce || timer) return; timer = setInterval(function(){ go(index + 1); }, 4000); }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function restart(){ stop(); start(); }
+  if(prev) prev.addEventListener("click", function(){ go(index - 1); restart(); });
+  if(next) next.addEventListener("click", function(){ go(index + 1); restart(); });
+  viewport.addEventListener("mouseenter", stop);
+  viewport.addEventListener("mouseleave", start);
+  viewport.addEventListener("focusin", stop);
+  viewport.addEventListener("focusout", start);
+  var tx = null;
+  viewport.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; stop(); }, {passive:true});
+  viewport.addEventListener("touchend", function(e){
+    if(tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    tx = null; restart();
+  }, {passive:true});
+  window.addEventListener("resize", function(){ buildDots(); go(index); });
+  buildDots(); go(0); start();
+})();
 </script>
 </body>
 </html>
