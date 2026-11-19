@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="「血液に似た構造」と言われるクロロフィルと貧血の関係について、構造の違いやEFSAの見解など、公的な情報を整理しました。" />
+<link rel="icon" href="data:," />
+<title>クロロフィルと貧血・造血について調べたこと｜クロロフィルで健康生活</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#17452b; --green-deep:#0f3120; --green-soft:#e3ecdf;
+    --paper:#fbfaf5; --cream:#f4efe1; --ink:#1c231c; --ink-sub:#4c554c;
+    --line:#17452b;
+    --yamabuki:#d99a06; --yamabuki-bg:#f7e8bd;
+    --red:#a83a32; --red-bg:#f3dcd8;
+    --gray-bg:#e4e4de;
+    --badge-green:#1e6b3c; --badge-green-bg:#d9ead9;
+    --card:#ffffff;
+    --shadow:0 2px 0 rgba(23,69,43,.9);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --green:#7fb98e; --green-deep:#a8d3b2; --green-soft:#1d2f22;
+      --paper:#10160f; --cream:#171d13; --ink:#eceade; --ink-sub:#b3bba9;
+      --line:#3f6b4a;
+      --yamabuki:#e8b73a; --yamabuki-bg:#3d3410;
+      --red:#e08a80; --red-bg:#3d1f1c;
+      --gray-bg:#2b2e28;
+      --badge-green:#8fd0a0; --badge-green-bg:#1d3524;
+      --card:#171d15;
+      --shadow:0 2px 0 rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  a{color:var(--green)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* ---------- nav ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:3px solid var(--line)}
+  .topbar-in{max-width:880px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:15px;padding:10px 6px 10px 0;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand small{display:block;font-size:10px;font-weight:700;color:var(--ink-sub);letter-spacing:.08em}
+  nav.mainnav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+  nav.mainnav button{appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;
+    color:var(--ink-sub);padding:12px 10px;min-height:44px;cursor:pointer;border-bottom:4px solid transparent}
+  nav.mainnav button[aria-current="page"]{color:var(--green);border-bottom-color:var(--green)}
+  nav.mainnav button:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+
+  /* ---------- hamburger (mobile nav) ---------- */
+  .nav-toggle{display:none}
+  @media (max-width:680px){
+    .nav-toggle{appearance:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+      width:46px;height:46px;min-height:46px;border:2px solid var(--line);background:var(--card);cursor:pointer;padding:0}
+    .nav-toggle:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+    .nav-toggle .bars{display:flex;flex-direction:column;gap:5px;width:22px}
+    .nav-toggle .bars span{display:block;height:3px;background:var(--ink);transition:transform .2s ease,opacity .2s ease}
+    .nav-toggle[aria-expanded="true"] .bars span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+    .nav-toggle[aria-expanded="true"] .bars span:nth-child(2){opacity:0}
+    .nav-toggle[aria-expanded="true"] .bars span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+    nav.mainnav{display:none;margin-left:0;flex-basis:100%;flex-direction:column;gap:0;padding:2px 0 10px}
+    nav.mainnav.open{display:flex}
+    nav.mainnav button{text-align:left;width:100%;padding:12px 8px;border-bottom:2px solid var(--green-soft)}
+    nav.mainnav button[aria-current="page"]{border-bottom-color:var(--green-soft);font-weight:900}
+  }
+  @media (prefers-reduced-motion: reduce){ .nav-toggle .bars span{transition:none} }
+
+  .page{display:none}
+  .page.active{display:block}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 40px;border-bottom:3px solid var(--line)}
+  .hero-grid{display:grid;gap:28px}
+  @media (min-width:760px){
+    .hero-grid{grid-template-columns:1fr 300px;align-items:center;gap:36px}
+  }
+  .hero-photo{margin:0;border:3px solid var(--line);box-shadow:var(--shadow);background:var(--card);overflow:hidden}
+  .hero-photo img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:4/3}
+  @media (min-width:760px){
+    .hero-photo{height:400px}
+    .hero-photo img{height:100%;aspect-ratio:auto}
+  }
+  .hero .since{font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--ink-sub)}
+  .hero h1{font-family:"Shippori Mincho",serif;font-weight:800;
+    font-size:clamp(34px,8.4vw,58px);line-height:1.28;margin:14px 0 18px;letter-spacing:.01em}
+  .hero h1 .q{color:var(--red)}
+  .hero p.lead{font-size:clamp(16px,4.4vw,19px);font-weight:500;max-width:34em;margin:0}
+  .hero p.lead strong{background:linear-gradient(transparent 62%, var(--yamabuki-bg) 62%);padding:0 2px}
+
+  .stance{margin:34px 0 6px;border:3px solid var(--line);background:var(--cream);padding:22px 20px;box-shadow:var(--shadow)}
+  .stance .stance-label{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--ink-sub);margin:0 0 6px}
+  .stance p.big{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(20px,5.6vw,27px);line-height:1.55;margin:0}
+  .stance p.note{margin:10px 0 0;font-size:14px;color:var(--ink-sub)}
+
+  /* ---------- verdict table ---------- */
+  section.block{padding:42px 0}
+  h2.sec{font-size:clamp(24px,6vw,32px);font-weight:900;line-height:1.4;margin:0 0 8px}
+  h2.sec .no{color:var(--red);font-family:"Shippori Mincho",serif}
+  .sec-sub{color:var(--ink-sub);margin:0 0 22px;font-size:15px}
+  table.verdict{width:100%;border-collapse:collapse;border:3px solid var(--line);background:var(--card)}
+  table.verdict th,table.verdict td{border-bottom:2px solid var(--line);padding:14px 12px;text-align:left;vertical-align:top}
+  table.verdict tr:last-child td{border-bottom:0}
+  table.verdict .claim{font-weight:900;font-size:17px;white-space:nowrap}
+  table.verdict .why{font-size:14px;color:var(--ink-sub)}
+  table.verdict td.badge-cell{white-space:nowrap}
+  .badge{display:inline-block;font-weight:900;font-size:13px;padding:4px 10px;border:2px solid var(--ink);line-height:1.5;white-space:nowrap}
+  .badge.none{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+  .badge.weak{background:var(--yamabuki-bg);color:#7a5600;border-color:var(--yamabuki)}
+  @media (prefers-color-scheme: dark){ .badge.weak{color:var(--yamabuki)} }
+  .badge.some{background:var(--badge-green-bg);color:var(--badge-green);border-color:var(--badge-green)}
+  @media (max-width:640px){
+    table.verdict,table.verdict tbody,table.verdict tr,table.verdict td{display:block;width:100%}
+    table.verdict tr{border-bottom:2px solid var(--line);padding:12px 12px 14px}
+    table.verdict tr:last-child{border-bottom:0}
+    table.verdict td{border-bottom:0;padding:2px 0}
+    table.verdict .claim{font-size:18px}
+  }
+
+  .premise{border-left:6px solid var(--yamabuki);background:var(--cream);padding:16px 18px;margin:26px 0 0}
+  .premise h3{margin:0 0 6px;font-size:16px;font-weight:900}
+  .premise p{margin:0;font-size:14.5px}
+
+  /* ---------- link cards ---------- */
+  .route-grid{display:grid;gap:14px;margin-top:6px}
+  @media (min-width:640px){.route-grid{grid-template-columns:1fr 1fr}}
+  a.route{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+    border:3px solid var(--line);padding:20px;box-shadow:var(--shadow)}
+  a.route .r-title{font-weight:900;font-size:19px;display:block;margin-bottom:4px}
+  a.route .r-desc{font-size:14px;color:var(--ink-sub);display:block}
+  a.route .r-go{font-weight:900;color:var(--green);font-size:14px;display:block;margin-top:10px}
+
+  /* ---------- articles ---------- */
+  .toc{margin:0 0 8px;border:3px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  .toc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;
+    padding:10px 16px;font-weight:900;font-size:15px;cursor:pointer;list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:"▾";font-size:16px;line-height:1;color:var(--green);transition:transform .2s ease}
+  .toc[open] summary::after{transform:rotate(180deg)}
+  .toc summary:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+  .toc ul{margin:0;padding:4px 0 8px;list-style:none;border-top:2px solid var(--green-soft)}
+  .toc li a{display:block;padding:10px 16px;font-weight:700;font-size:15px;color:var(--green);
+    text-decoration:underline;text-underline-offset:3px}
+  .toc li a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:-3px}
+  @media (prefers-reduced-motion: reduce){ .toc summary::after{transition:none} }
+  article.verify{border-top:3px solid var(--line);padding:40px 0 8px;margin-top:34px}
+  article.verify:first-of-type{margin-top:10px}
+  article.verify .a-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  article.verify h3{font-size:clamp(24px,6.4vw,32px);font-weight:900;line-height:1.35;margin:0;flex:1;min-width:220px}
+  .step{margin:26px 0 0}
+  .step .step-label{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.1em;
+    background:var(--green);color:#fff;padding:3px 12px;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .step .step-label{background:#2c5238;color:#eaf3ea} }
+  .step .step-label.claim-l{background:var(--ink-sub)}
+  .step .step-label.result-l{background:var(--red)}
+  .step blockquote{margin:0;font-family:"Shippori Mincho",serif;font-weight:700;
+    font-size:clamp(19px,5.2vw,24px);line-height:1.6;border-left:6px solid var(--gray-bg);padding:4px 0 4px 16px}
+  .step p{margin:0 0 12px;max-width:40em}
+  .step p:last-child{margin-bottom:0}
+  .step ul{margin:0 0 12px;padding-left:1.3em;max-width:40em}
+  .step li{margin-bottom:6px}
+  .big-fact{font-size:clamp(20px,5.6vw,26px);font-weight:900;line-height:1.55;margin:4px 0 12px;max-width:22em}
+  .big-fact .hl{background:linear-gradient(transparent 62%, var(--yamabuki-bg) 62%);padding:0 2px}
+  .conclusion{border:3px solid var(--line);background:var(--green-soft);padding:18px;margin-top:26px}
+  .conclusion .c-label{font-weight:900;font-size:13px;letter-spacing:.12em;margin:0 0 4px;color:var(--ink-sub)}
+  .conclusion p.c-big{font-weight:900;font-size:clamp(18px,5vw,22px);line-height:1.6;margin:0}
+  .conclusion p.c-note{margin:8px 0 0;font-size:14.5px}
+  .sources{margin-top:18px;font-size:13px;color:var(--ink-sub)}
+  .sources p{margin:0 0 4px;font-weight:700}
+  .sources ul{margin:0;padding-left:1.2em}
+  .sources li{margin-bottom:3px}
+
+  /* ---------- products ---------- */
+  .pr-note{border:2px solid var(--line);background:var(--cream);padding:12px 16px;font-size:13.5px;margin:0 0 26px}
+  .pr-note strong{font-weight:900}
+  h3.cat{font-size:20px;font-weight:900;margin:36px 0 4px;padding-bottom:8px;border-bottom:3px solid var(--line)}
+  h3.cat:first-of-type{margin-top:8px}
+  .cat-sub{font-size:14px;color:var(--ink-sub);margin:0 0 16px}
+  .prod-grid{display:grid;gap:14px}
+  @media (min-width:640px){.prod-grid{grid-template-columns:1fr 1fr}}
+  .prod{border:2px solid var(--line);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .prod .p-img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);background:#fff}
+  .prod .p-shop{font-size:12px;font-weight:700;color:var(--ink-sub);letter-spacing:.06em}
+  .prod h4{margin:0;font-size:17px;font-weight:900;line-height:1.5}
+  .prod p.p-desc{margin:0;font-size:14.5px;flex:1}
+  .prod .p-price{font-size:15px;color:var(--ink);margin:0;font-weight:900}
+  .prod a.buy{display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+    background:var(--green);color:#fff;font-weight:900;text-decoration:none;padding:10px 16px;font-size:15px}
+  @media (prefers-color-scheme: dark){ .prod a.buy{background:#2c5238;color:#eef5ee} }
+  .prod a.buy:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+  .fineprint{font-size:13px;color:var(--ink-sub);margin-top:26px}
+  .fineprint p{margin:0 0 8px}
+
+  /* ---------- product slider ---------- */
+  .slider-sec{margin-top:44px;border:3px solid var(--line);background:var(--cream);padding:20px 16px 16px;box-shadow:var(--shadow)}
+  .slider-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .slider-sec-head h3{margin:0;font-size:20px;font-weight:900;line-height:1.4}
+  .slider-sec-head p{margin:0;font-size:13px;color:var(--ink-sub);font-weight:700}
+  .slider-viewport{overflow:hidden;border:2px solid var(--line);background:var(--card)}
+  .slider-track{display:flex;transition:transform .55s ease;will-change:transform}
+  @media (prefers-reduced-motion: reduce){.slider-track{transition:none}}
+  .slide{flex:0 0 100%;min-width:0;border-right:2px solid var(--line)}
+  .slide:last-child{border-right:0}
+  @media (min-width:640px){.slide{flex-basis:50%}}
+  @media (min-width:880px){.slide{flex-basis:33.3333%}}
+  .slide a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);background:var(--card)}
+  .slide a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:-3px}
+  .slide img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+  .slide-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .slide-name{font-weight:900;font-size:15px;line-height:1.5}
+  .slide-price{font-weight:900;font-size:14px;color:var(--green)}
+  .slide-shop{font-size:11px;font-weight:700;color:var(--ink-sub);letter-spacing:.05em}
+  .slide-cta{margin-top:auto;padding-top:8px;font-size:13px;font-weight:900;color:var(--green)}
+  .slider-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .slider-btns{display:flex;gap:8px}
+  .slider-btn{appearance:none;width:44px;height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .slider-btn:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+  .slider-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
+  .slider-dot{appearance:none;width:10px;height:10px;min-height:10px;padding:0;border:2px solid var(--line);background:var(--card);border-radius:50%;cursor:pointer}
+  .slider-dot[aria-current="true"]{background:var(--green)}
+  .slider-dot:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+  .slider-status{font-size:12px;font-weight:700;color:var(--ink-sub);white-space:nowrap}
+
+  /* ---------- column ---------- */
+  article.column-entry{border-top:3px solid var(--line);padding:40px 0 8px;margin-top:34px}
+  article.column-entry:first-of-type{margin-top:10px}
+  article.column-entry h3{font-size:clamp(24px,6.4vw,32px);font-weight:900;line-height:1.35;margin:0 0 6px}
+  .column-date{font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 0 20px;letter-spacing:.06em}
+  .column-photo{margin:0 0 26px;border:3px solid var(--line);box-shadow:var(--shadow);background:var(--card);overflow:hidden}
+  .column-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .column-body p{margin:0 0 16px;max-width:40em}
+  .column-body p:last-child{margin-bottom:0}
+
+  /* ---------- about ---------- */
+  .about-body p{max-width:40em}
+  .about-body h3{font-size:19px;font-weight:900;margin:30px 0 6px}
+  .rules{border:3px solid var(--line);background:var(--card);padding:6px 20px;margin:20px 0}
+  .rules li{margin:12px 0;font-weight:700}
+
+  footer{border-top:3px solid var(--line);margin-top:20px;padding:26px 0 40px}
+  footer p{font-size:13px;color:var(--ink-sub);margin:0 0 6px}
+  footer .f-brand{font-weight:900;color:var(--ink);font-size:14px}
+  .toplink{font-size:13px;font-weight:700}
+</style>
+<link rel="canonical" href="https://chlorophyll.nomaki.jp/anemia/" />
+<style>
+  nav.mainnav a{appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;
+    color:var(--ink-sub);padding:12px 10px;min-height:44px;cursor:pointer;border-bottom:4px solid transparent;
+    text-decoration:none;display:inline-flex;align-items:center}
+  nav.mainnav a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
+  @media (max-width:680px){
+    nav.mainnav a{text-align:left;width:100%;padding:12px 8px;border-bottom:2px solid var(--green-soft)}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/" data-nav="home">クロロフィルで健康生活<small>クロロフィル専門サイト</small></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav" aria-label="メニューを開く">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="mainnav" id="mainnav" aria-label="メインメニュー">
+      <a href="/" data-nav="home">トップ</a>
+      <a href="/verify/" data-nav="verify">記事</a>
+      <a href="/column/" data-nav="column">コラム</a>
+      <a href="/products/" data-nav="products">商品</a>
+      <a href="/about/" data-nav="about">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+<main class="page active"><div class="wrap"><article class="verify" id="verify-anemia">
+        <div class="a-head">
+          <h3>貧血・造血</h3>
+          <span class="badge weak">はっきりした根拠は少なめ</span>
+        </div>
+        <div class="step">
+          <span class="step-label claim-l">よく言われること</span>
+          <blockquote>「クロロフィルは血液と構造が似ているから、血を作って貧血に効く」</blockquote>
+        </div>
+        <div class="step">
+          <span class="step-label">調べた情報</span>
+          <p class="big-fact">構造が似ているのは事実です。ただし<span class="hl">中心の金属が違います</span>。</p>
+          <p>血液のヘモグロビンの中心は<strong>鉄</strong>、クロロフィルの中心は<strong>マグネシウム</strong>です。似た形をしていても別物で、構造が似ていることと、体内で血液になることは、別の話です。</p>
+          <p>EFSA（欧州食品安全機関）は2010年、クロロフィルの「血液の形成」に関する健康主張を、根拠が不十分であるとして認めませんでした。</p>
+          <p>貧血には鉄欠乏など原因ごとに適切な対応があります。気になる症状がある場合は、医療機関で相談してください。</p>
+        </div>
+        <div class="conclusion">
+          <p class="c-label">分かったこと</p>
+          <p class="c-big">血液の色素ヘモグロビンとクロロフィルは、構造がよく似ています。違うのは中心の金属で、ヘモグロビンは鉄、クロロフィルはマグネシウムです。EFSAは血液の形成に関する健康主張を認めていません。</p>
+          <p class="c-note">クロロフィルが体内でヘモグロビンに変わることを示す情報は、2026年11月時点の当サイト調べでは確認できていません。</p>
+        </div>
+        <div class="sources">
+          <p>出典</p>
+          <ul>
+            <li>EFSA（欧州食品安全機関）― 2010年、クロロフィルの血液形成に関する健康主張を根拠不十分として認めず</li>
+          </ul>
+        </div>
+      </article><nav class="toc" aria-label="他の記事"><a href="/verify/">記事の一覧へ</a><a href="/detox/">デトックス・腸内洗浄</a><a href="/diet/">ダイエット・脂肪燃焼</a><a href="/odor/">消臭・口臭</a><a href="/skin/">美肌・アンチエイジング</a></nav></div></main>
+<footer>
+  <div class="wrap">
+    <p class="f-brand">クロロフィルで健康生活</p>
+    <p>クロロフィル専門サイト ― よく言われる働きを、公的な情報と一緒に整理しています。</p>
+    <p>© 2006-2026 クロロフィルで健康生活</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var navToggle = document.getElementById("navToggle");
+  var mainNav = document.getElementById("mainnav");
+  function closeNav(){
+    if(!navToggle || !mainNav) return;
+    mainNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded","false");
+    navToggle.setAttribute("aria-label","メニューを開く");
+  }
+  if(navToggle && mainNav){
+    navToggle.addEventListener("click", function(){
+      var open = mainNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    });
+    mainNav.querySelectorAll("[data-nav]").forEach(function(el){
+      el.addEventListener("click", closeNav);
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && mainNav.classList.contains("open")){ closeNav(); navToggle.focus(); }
+    });
+    window.addEventListener("resize", function(){
+      if(window.innerWidth > 680) closeNav();
+    });
+  }
+})();
+</script>
+</body>
+</html>
