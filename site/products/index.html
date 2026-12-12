@@ -267,7 +267,7 @@
   .bottomnav a.shop{background:var(--green);border-color:var(--green);color:#fff}
   .bottomnav a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
 </style>
-</head>
+<style>h1.sec{font-size:clamp(24px,6vw,32px);font-weight:900;line-height:1.4;margin:0 0 8px}</style><style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#17452b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
@@ -287,7 +287,7 @@
 <main class="page active" id="page-products">
   <div class="wrap">
     <section class="block">
-      <h2 class="sec">商品 ― テーマ別に紹介します</h2>
+      <h1 class="sec">商品 ― テーマ別に紹介します</h1>
       <p class="sec-sub">各商品について、成分や用途が分かるように紹介しています。各商品に「何のための商品か」を書きました。効能の断定はしていません。</p>
       <p class="pr-note">このページにはアフィリエイトリンクが含まれます（PR）</p>
 
@@ -426,7 +426,7 @@
 <footer>
   <div class="wrap">
     <p class="f-brand">クロロフィルで健康生活</p>
-    <p>クロロフィル専門サイト ― よく言われる働きを、公的な情報と一緒に整理しています。</p>
+    <p></p>
     <p>© 2006-2026 クロロフィルで健康生活</p>
   </div>
 </footer>
@@ -459,5 +459,5 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c8bd7ef0b2cb43deaa5737fd5feed195"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
+<button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>(function(){var t=document.querySelector('.mnav-top');if(!t)return;window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>420);},{passive:true});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body>
 </html>

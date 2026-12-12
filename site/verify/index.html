@@ -92,8 +92,7 @@
   .hero h1{font-family:"Shippori Mincho",serif;font-weight:800;
     font-size:clamp(34px,8.4vw,58px);line-height:1.28;margin:14px 0 18px;letter-spacing:.01em}
   .hero h1 .q{color:var(--red)}
-  .hero p.catch{font-size:clamp(17px,4.6vw,21px);font-weight:700;color:var(--green);margin:0 0 12px;line-height:1.5}
-  .lead{font-size:clamp(16px,4.4vw,19px);font-weight:500;max-width:34em;margin:0}
+  .hero p.lead{font-size:clamp(16px,4.4vw,19px);font-weight:500;max-width:34em;margin:0}
   .hero p.lead strong{background:linear-gradient(transparent 62%, var(--yamabuki-bg) 62%);padding:0 2px}
 
   .stance{margin:34px 0 6px;border:3px solid var(--line);background:var(--cream);padding:22px 20px;box-shadow:var(--shadow)}
@@ -234,7 +233,6 @@
   article.column-entry:first-of-type{margin-top:10px}
   article.column-entry h3{font-size:clamp(24px,6.4vw,32px);font-weight:900;line-height:1.35;margin:0 0 6px}
   .column-date{font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 0 20px;letter-spacing:.06em}
-.article-meta{font-size:13px;font-weight:700;color:var(--ink-sub);margin:10px 0 18px;letter-spacing:.06em}
   .column-photo{margin:0 0 26px;border:3px solid var(--line);box-shadow:var(--shadow);background:var(--card);overflow:hidden}
   .column-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
   .column-body p{margin:0 0 16px;max-width:40em}
@@ -249,7 +247,6 @@
   footer{border-top:3px solid var(--line);margin-top:20px;padding:26px 0 40px}
   footer p{font-size:13px;color:var(--ink-sub);margin:0 0 6px}
   footer .f-brand{font-weight:900;color:var(--ink);font-size:14px}
-  footer .f-links a{font-weight:700}
   .toplink{font-size:13px;font-weight:700}
 </style>
 <link rel="canonical" href="https://chlorophyll.nomaki.jp/verify/" />
@@ -270,7 +267,7 @@
   .bottomnav a.shop{background:var(--green);border-color:var(--green);color:#fff}
   .bottomnav a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
 </style>
-</head>
+<style>h1.sec{font-size:clamp(24px,6vw,32px);font-weight:900;line-height:1.4;margin:0 0 8px}</style><style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#17452b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
@@ -290,7 +287,7 @@
 <main class="page active" id="page-verify">
   <div class="wrap">
     <section class="block">
-      <h2 class="sec">よく言われる働きを整理しました</h2>
+      <h1 class="sec">よく言われる働きを整理しました</h1>
       <p class="sec-sub">各記事とも、よく言われている内容を紹介し、公的機関や論文で確認できる情報を並べ、分かったことを書く、という順番です。要点だけ読んでも分かるようにしてあります。</p>
       <details class="toc">
         <summary>記事を選ぶ</summary>
@@ -333,8 +330,7 @@
 <footer>
   <div class="wrap">
     <p class="f-brand">クロロフィルで健康生活</p>
-    <p>クロロフィル専門サイト ― よく言われる働きを、公的な情報と一緒に整理しています。</p>
-    <p class="f-links"><a href="/about/" data-nav="about">このサイトについて</a>｜<a href="https://forms.gle/CzaPWu9TntZynoCb9" target="_blank" rel="noopener">お問い合わせ</a></p>
+    <p></p>
     <p>© 2006-2026 クロロフィルで健康生活</p>
   </div>
 </footer>
@@ -367,5 +363,5 @@
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c8bd7ef0b2cb43deaa5737fd5feed195"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
+<button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>(function(){var t=document.querySelector('.mnav-top');if(!t)return;window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>420);},{passive:true});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script></body>
 </html>
