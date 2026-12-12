@@ -267,6 +267,22 @@
   .bottomnav a.shop{background:var(--green);border-color:var(--green);color:#fff}
   .bottomnav a:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
 </style>
+<style>
+  .f-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:10px 0}
+  .f-links a{color:inherit;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+  .scope-box{border:2px solid var(--line);background:var(--cream);padding:14px 16px;margin:0 0 22px}
+  .scope-box h2{font-size:16px;font-weight:900;margin:0 0 8px}
+  .scope-box ul{margin:0;padding-left:1.2em}
+  .scope-box li{margin:4px 0}
+  .author-line{font-size:13px;font-weight:700;color:var(--ink-sub);margin:0 0 14px;letter-spacing:.06em}
+  .faq-item{border-top:2px solid var(--green-soft);padding:16px 0}
+  .faq-item h2{font-size:18px;font-weight:900;margin:0 0 6px}
+  .search-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+  .search-list{list-style:none;margin:18px 0 0;padding:0}
+  .search-list li{border-top:2px solid var(--green-soft)}
+  .search-list a{display:block;padding:12px 4px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700}
+  .search-list .s-desc{display:block;font-weight:400;font-size:14px;color:var(--ink-sub)}
+</style>
 <style>h1.sec{font-size:clamp(24px,6vw,32px);font-weight:900;line-height:1.4;margin:0 0 8px}</style><style>.mnav-top{display:none}@media(max-width:640px){.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#17452b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}.mnav-top.show{opacity:1;pointer-events:auto}.mnav-top svg{width:20px;height:20px}.mnav-top span{font-size:10px;font-weight:700;line-height:1}}</style></head>
 <body>
 <header class="topbar">
@@ -289,7 +305,7 @@
           <h1 class="sec">ダイエット・脂肪燃焼</h1>
           <span class="badge weak">はっきりした根拠は少なめ</span>
         </div>
-        <div class="step">
+        <p class="author-line">著者：みどり（仮名）｜2026年11月時点の調べ</p><section class="scope-box" aria-label="調べた範囲"><h2>調べた範囲</h2><ul><li>公的機関の評価：この記事で取り上げた公的な評価はありません</li><li>関連する試験：クロロフィル自体の減量試験は、2026年11月時点の当サイト調べでは見つかっていません。食欲の研究で取り上げられていたのは葉の膜成分チラコイドでした</li><li>確認時点：2026年11月</li></ul></section><div class="step">
           <span class="step-label claim-l">よく言われること</span>
           <blockquote>「クロロフィルを飲めば食欲が抑えられて、脂肪が燃える」</blockquote>
         </div>
@@ -318,7 +334,7 @@
     <p class="f-brand">クロロフィルで健康生活</p>
     <p></p>
     <p>© 2006-2026 クロロフィルで健康生活</p>
-  </div>
+  <nav class="f-links" aria-label="サイト情報"><a href="https://forms.gle/CzaPWu9TntZynoCb9">お問い合わせ</a><a href="/faq/">よくある質問</a><a href="/search/">サイト内検索</a><a href="/privacy/">プライバシーポリシー</a></nav></div>
 </footer>
 <script>
 (function(){
